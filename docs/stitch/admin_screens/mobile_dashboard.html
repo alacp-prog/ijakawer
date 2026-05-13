@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#646365",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#131f00",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "surface-container-low": "#1b1b1e",
+                    "surface": "#131316",
+                    "primary-container": "#bef264",
+                    "on-primary-fixed-variant": "#354e00",
+                    "tertiary": "#fffdff",
+                    "on-surface": "#e4e1e6",
+                    "on-background": "#e4e1e6",
+                    "on-secondary-fixed-variant": "#005323",
+                    "secondary-fixed-dim": "#79db8d",
+                    "surface-variant": "#353438",
+                    "surface-container-high": "#2a2a2d",
+                    "on-secondary-container": "#97faa8",
+                    "on-secondary": "#003916",
+                    "secondary-container": "#007635",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#e3e0e3",
+                    "surface-container-highest": "#353438",
+                    "secondary": "#79db8d",
+                    "background": "#131316",
+                    "on-tertiary-fixed": "#1c1b1d",
+                    "on-primary-container": "#4b6e00",
+                    "primary": "#fefff1",
+                    "outline": "#8d937e",
+                    "on-surface-variant": "#c3c9b2",
+                    "primary-fixed-dim": "#a4d64c",
+                    "primary-fixed": "#bff365",
+                    "surface-bright": "#39393c",
+                    "surface-container-lowest": "#0e0e11",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#a4d64c",
+                    "surface-container": "#1f1f22",
+                    "outline-variant": "#434938",
+                    "on-tertiary": "#313032",
+                    "tertiary-fixed": "#e5e1e4",
+                    "inverse-surface": "#e4e1e6",
+                    "surface-dim": "#131316",
+                    "secondary-fixed": "#95f8a7",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "on-secondary-fixed": "#00210a",
+                    "inverse-on-surface": "#303033",
+                    "inverse-primary": "#476800",
+                    "on-primary": "#233600"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "40px",
+                    "gutter": "16px",
+                    "sm": "16px",
+                    "margin-desktop": "120px",
+                    "xs": "8px",
+                    "md": "24px",
+                    "margin-mobile": "20px",
+                    "base": "4px",
+                    "xl": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Montserrat"],
+                    "body-sm": ["Montserrat"],
+                    "headline-lg": ["Montserrat"],
+                    "display": ["Montserrat"],
+                    "label-bold": ["Montserrat"],
+                    "headline-md": ["Montserrat"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "utility": ["Montserrat"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "label-bold": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "utility": ["10px", {"lineHeight": "1", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Montserrat', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hud-border { border: 1px solid rgba(255, 255, 255, 0.1); }
+        .volt-gradient { background: linear-gradient(135deg, #bef264 0%, #354e00 100%); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Shell -->
+<header class="bg-surface dark:bg-surface fixed top-0 left-0 w-full z-50">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+<h1 class="font-display text-headline-md tracking-tighter text-primary-container dark:text-primary-container">IJA KAWER</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary-fixed transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-28 px-margin-mobile max-w-7xl mx-auto">
+<!-- Global Ecosystem Hero Section -->
+<section class="relative overflow-hidden rounded-xl volt-gradient p-md mb-md">
+<div class="relative z-10">
+<p class="font-label-bold text-label-bold text-on-primary-container opacity-80 uppercase mb-base">System Status: Active</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-fixed mb-xs">Global Ecosystem</h2>
+<div class="flex items-end gap-2">
+<span class="font-display text-display text-on-primary-fixed">12.4k</span>
+<span class="font-body-sm text-body-sm text-on-primary-fixed pb-base">Total Players</span>
+</div>
+<div class="mt-md flex gap-2">
+<span class="bg-on-primary-fixed text-primary-container px-2 py-1 rounded text-utility font-utility uppercase tracking-widest">+12% Growth</span>
+</div>
+</div>
+<div class="absolute -right-12 -top-12 opacity-20">
+<span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;">language</span>
+</div>
+</section>
+<!-- Summary Stats Grid -->
+<div class="grid grid-cols-2 gap-sm mb-md">
+<div class="bg-surface-container-low hud-border rounded-lg p-sm flex flex-col justify-between aspect-square">
+<div class="bg-surface-container-high w-10 h-10 rounded-full flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary-container">stadium</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase">Total Stadiums</h3>
+<p class="font-headline-lg text-headline-lg text-primary-container">84</p>
+</div>
+</div>
+<div class="bg-surface-container-low hud-border rounded-lg p-sm flex flex-col justify-between aspect-square border-l-4 border-l-primary-container">
+<div class="bg-surface-container-high w-10 h-10 rounded-full flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-primary-container">event_note</span>
+</div>
+<div>
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase">Total Matches</h3>
+<p class="font-headline-lg text-headline-lg text-primary-container">1,240</p>
+</div>
+</div>
+</div>
+<!-- Live Activity Heatmap -->
+<section class="bg-surface-container hud-border rounded-xl overflow-hidden mb-md">
+<div class="p-sm flex justify-between items-center border-b border-white/5">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Live Activity</h3>
+</div>
+<span class="font-label-bold text-label-bold text-primary-container uppercase tracking-tighter">Real-time</span>
+</div>
+<div class="relative h-48 w-full bg-surface-container-highest">
+<img class="w-full h-full object-cover opacity-60 grayscale brightness-75" data-alt="A sophisticated dark mode heat map of a sports stadium complex from a top-down perspective. The map is rendered in high-contrast neon greens and deep blacks, showing concentrated hotspots of user activity during a live event. The aesthetic is clean, technological, and professional, reflecting an elite performance management dashboard for administrators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_MMi9T6lO7dau9O7fm1u8YqxexMf3ADeGrIVswNTEZifQ09xgwVMtYrqhft3c63Y3P1AZS3af10BsTVAoW6HHTRny5IQEuxsJy9GIfDoLFW4OFiPKGPh-L4TPS8M_KCJPJfm286xRBMREzyPTYpGS05WDi0vheF_rqU9kpLKz_ZCUawgivQyHEEYrp69AKmiAOg-l6DvkxisZvngyWHNky0099tTydvkexPmntMxHl0mhtWQi-GBBE5_7UMIQznbE1_yJUtXJh3NB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+<div class="absolute bottom-sm left-sm right-sm flex justify-between items-center">
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Stadium Central Hub</p>
+<div class="flex gap-1">
+<div class="w-8 h-1 bg-primary-container rounded-full"></div>
+<div class="w-4 h-1 bg-surface-variant rounded-full"></div>
+<div class="w-4 h-1 bg-surface-variant rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-sm grid grid-cols-3 gap-xs text-center border-t border-white/5">
+<div>
+<p class="font-utility text-utility text-on-surface-variant uppercase mb-1">In-Game</p>
+<p class="font-headline-md text-headline-md text-primary-container">342</p>
+</div>
+<div>
+<p class="font-utility text-utility text-on-surface-variant uppercase mb-1">Standby</p>
+<p class="font-headline-md text-headline-md text-on-surface">1.2k</p>
+</div>
+<div>
+<p class="font-utility text-utility text-on-surface-variant uppercase mb-1">Tickets</p>
+<p class="font-headline-md text-headline-md text-secondary">89%</p>
+</div>
+</div>
+</section>
+<!-- Admin Alerts List -->
+<section class="bg-surface-container-low hud-border rounded-xl p-sm">
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase mb-sm">Recent System Alerts</h3>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm p-xs bg-surface-container-high rounded border border-white/5">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-bold">Stadium 04 Latency High</p>
+<p class="font-utility text-utility text-on-surface-variant">2 mins ago • Technical</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center gap-sm p-xs bg-surface-container-high rounded border border-white/5">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface font-bold">New Partner Verified</p>
+<p class="font-utility text-utility text-on-surface-variant">1 hour ago • Operations</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Shell -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-lowest fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe border-t border-surface-variant dark:border-surface-variant">
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-label-sm text-label-sm">Matches</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="stadium">stadium</span>
+<span class="font-label-sm text-label-sm">Stadiums</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary dark:text-secondary opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary-container dark:text-primary-container font-bold scale-110">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- FAB Support (Optional but recommended for Admin actions) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 volt-gradient rounded-full flex items-center justify-center text-on-primary shadow-2xl z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 700;">add</span>
+</button>
+</body></html>

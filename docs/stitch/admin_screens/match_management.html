@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Match Management | IJA KAWER</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#646365",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#131f00",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "surface-container-low": "#1b1b1e",
+                        "surface": "#131316",
+                        "primary-container": "#bef264",
+                        "on-primary-fixed-variant": "#354e00",
+                        "tertiary": "#fffdff",
+                        "on-surface": "#e4e1e6",
+                        "on-background": "#e4e1e6",
+                        "on-secondary-fixed-variant": "#005323",
+                        "secondary-fixed-dim": "#79db8d",
+                        "surface-variant": "#353438",
+                        "surface-container-high": "#2a2a2d",
+                        "on-secondary-container": "#97faa8",
+                        "on-secondary": "#003916",
+                        "secondary-container": "#007635",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#e3e0e3",
+                        "surface-container-highest": "#353438",
+                        "secondary": "#79db8d",
+                        "background": "#131316",
+                        "on-tertiary-fixed": "#1c1b1d",
+                        "on-primary-container": "#4b6e00",
+                        "primary": "#fefff1",
+                        "outline": "#8d937e",
+                        "on-surface-variant": "#c3c9b2",
+                        "primary-fixed-dim": "#a4d64c",
+                        "primary-fixed": "#bff365",
+                        "surface-bright": "#39393c",
+                        "surface-container-lowest": "#0e0e11",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a4d64c",
+                        "surface-container": "#1f1f22",
+                        "outline-variant": "#434938",
+                        "on-tertiary": "#313032",
+                        "tertiary-fixed": "#e5e1e4",
+                        "inverse-surface": "#e4e1e6",
+                        "surface-dim": "#131316",
+                        "secondary-fixed": "#95f8a7",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-secondary-fixed": "#00210a",
+                        "inverse-on-surface": "#303033",
+                        "inverse-primary": "#476800",
+                        "on-primary": "#233600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "gutter": "16px",
+                        "sm": "16px",
+                        "margin-desktop": "120px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "margin-mobile": "20px",
+                        "base": "4px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Montserrat"],
+                        "body-sm": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "display": ["Montserrat"],
+                        "label-bold": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "utility": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "label-bold": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-md": ["20px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "utility": ["10px", {"lineHeight": "1", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #131316;
+            color: #e4e1e6;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .volt-gradient {
+            background: linear-gradient(135deg, #bef264 0%, #4b6e00 100%);
+        }
+        .hud-border {
+            border: 1px solid rgba(190, 242, 100, 0.1);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(190, 242, 100, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar Section -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface flex justify-between items-center px-5 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="sports_soccer">sports_soccer</span>
+<h1 class="font-display text-headline-md tracking-tighter text-primary-container">IJA KAWER</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-200 hover:text-primary-fixed text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-5 max-w-md mx-auto">
+<!-- Dashboard Header -->
+<section class="mb-8">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container">Match Management</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Control your upcoming elite fixtures.</p>
+</section>
+<!-- Search & Filter Bar -->
+<div class="mb-6 flex gap-3">
+<div class="flex-1 bg-surface-container-low rounded-lg hud-border px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none p-0 text-label-bold font-label-bold focus:ring-0 placeholder:text-on-tertiary-container w-full uppercase" placeholder="SEARCH MATCH ID..." type="text"/>
+</div>
+<button class="bg-surface-container-low hud-border px-4 py-3 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" data-icon="tune">tune</span>
+</button>
+</div>
+<!-- Match Cards List -->
+<div class="space-y-4">
+<!-- Card 1: In Progress -->
+<div class="bg-surface-container rounded-xl hud-border p-5 relative overflow-hidden active-glow border-l-4 border-l-primary-container">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label-bold text-utility text-primary-container block mb-1">#MA-0922</span>
+<h3 class="font-headline-md text-headline-md">Titans FC vs Ravens SC</h3>
+</div>
+<span class="bg-primary-container/10 text-primary-container font-label-bold text-utility px-2 py-1 rounded-sm border border-primary-container/20">IN PROGRESS</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="stadium">stadium</span>
+<span class="font-body-sm text-body-sm">Elite Arena Park</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Today, 20:45 PM</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-variant flex justify-end gap-3">
+<button class="font-label-bold text-label-bold text-on-surface-variant px-3 py-2">DETAILS</button>
+<button class="font-label-bold text-label-bold text-on-primary-container bg-primary-container px-4 py-2 rounded-lg">MANAGE LIVE</button>
+</div>
+</div>
+<!-- Card 2: Confirmed -->
+<div class="bg-surface-container rounded-xl hud-border p-5 relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label-bold text-utility text-on-tertiary-container block mb-1">#MA-0845</span>
+<h3 class="font-headline-md text-headline-md">Thunder Utd vs Apex Strikers</h3>
+</div>
+<span class="bg-secondary-container/20 text-secondary font-label-bold text-utility px-2 py-1 rounded-sm border border-secondary/30">CONFIRMED</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="stadium">stadium</span>
+<span class="font-body-sm text-body-sm">Victory Stadium</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Oct 24, 18:00 PM</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-variant flex justify-end gap-3">
+<button class="font-label-bold text-label-bold text-on-surface-variant px-3 py-2">CANCEL</button>
+<button class="font-label-bold text-label-bold text-primary-container border border-primary-container px-4 py-2 rounded-lg">EDIT</button>
+</div>
+</div>
+<!-- Card 3: Pending -->
+<div class="bg-surface-container rounded-xl hud-border p-5 relative overflow-hidden opacity-80">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label-bold text-utility text-on-tertiary-container block mb-1">#MA-0831</span>
+<h3 class="font-headline-md text-headline-md">Shadow Wolves vs Iron Lions</h3>
+</div>
+<span class="bg-surface-variant text-on-surface-variant font-label-bold text-utility px-2 py-1 rounded-sm border border-outline-variant">PENDING</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="stadium">stadium</span>
+<span class="font-body-sm text-body-sm">Grand Central Field</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Oct 26, 14:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Ad/Promo Bento Card -->
+<div class="relative rounded-xl overflow-hidden h-40 hud-border flex flex-col justify-end p-5">
+<img class="absolute inset-0 w-full h-full object-cover grayscale brightness-50" data-alt="A high-intensity action shot of a professional football stadium under powerful floodlights at night. The atmosphere is thick with cinematic fog and the grass is a vibrant, deep green. Intense white stadium lights create dramatic lens flares and deep shadows across the pitch, capturing an elite sports performance environment. The overall mood is epic, competitive, and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALkmcTQ1M7sbjFVNW4y5smvNTvr5JUnGMrsRgDLFosT81N_MDKL7685Z99FPGTmH9WSeaJmeKBpiU7sxOUTZkk_RW8ONdnYZpM7xDrf4VAgsTWGKCtbUwz5ZhOvmPyk7-3KfN1NFWPxnxJSz2Y4oZ0sgo8co-l6tTZDOyZzLqkYMrmIh58Om-ID_u2PFlL3ffLrd1kSaVFyv1gsMp9pLiZAgyZhk48G3i4CtUacaga7pfvPJgDaIZ88Pbwc0ygTebhAX0msOo1h0DB"/>
+<div class="relative z-10">
+<p class="font-label-bold text-utility text-primary-fixed mb-1">STADIUM INSIGHTS</p>
+<h4 class="font-headline-md text-headline-md text-white">Optimize your pitch bookings with elite analytics.</h4>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 volt-gradient rounded-full shadow-lg flex items-center justify-center z-[60] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- BottomNavBar Section -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest flex justify-around items-center h-20 px-4 pb-safe rounded-t-xl border-t border-surface-variant">
+<a class="flex flex-col items-center justify-center text-primary-container font-bold scale-110 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event_note" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-label-sm text-label-sm">Matches</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="stadium">stadium</span>
+<span class="font-label-sm text-label-sm">Stadiums</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>
